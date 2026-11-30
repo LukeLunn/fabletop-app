@@ -1,0 +1,20 @@
+# Dependencies (rebuilt by `npm install`)
+node_modules/
+
+# Build output (Vite writes the deployable site here)
+dist/
+
+# Test coverage reports (Vitest)
+coverage/
+
+# Secrets and local env settings: never commit
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS clutter
+Thumbs.db
+.DS_Store
