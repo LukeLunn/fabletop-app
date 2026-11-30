@@ -4,7 +4,9 @@
   "private": true,
   "description": "Web app for the Fabletop tabletop RPG",
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "tsc"
+  },
   "devDependencies": {
     "typescript": "^7.0.2"
   }
