@@ -18,3 +18,7 @@ npm-debug.log*
 # OS clutter
 Thumbs.db
 .DS_Store
+
+# Local AI-assistant files (not part of the project)
+claude.md
+.claude/
