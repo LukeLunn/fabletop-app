@@ -1,0 +1,8 @@
+{
+  "name": "fabletop-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web app for the Fabletop tabletop RPG",
+  "type": "module",
+  "scripts": {}
+}
