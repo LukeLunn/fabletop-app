@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { isMagical, type Category } from "./skills";
+import { isMagical, type Category, CATEGORIES } from "./skills";
+
+describe("CATEGORIES", () => {
+  it("contains the expected categories", () => {
+    expect(CATEGORIES).toEqual(["physical", "mental", "magical"]);
+  });
+  it("cannot be modified at runtime", () => {
+    expect(() => {
+      (CATEGORIES as any).push("newCategory");
+    }).toThrow(TypeError);
+  });
+});
 
 describe("isMagical", () => {
   it("returns true for magical category", () => {
