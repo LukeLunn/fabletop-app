@@ -73,17 +73,17 @@ The party spot the goblins emerging from both tunnels before the ambush fully cl
 Player Fighter decides to block one of the tunnels and face the goblins head on in the confined space. They are asked for a **Strength** roll. Player Fighter has 2d6 for Strength, a fabled skill, and spends 2 drives to increase that to 4d6.
 
 _Result: 1 (Fable), 3, 5, **6**._
-Total success. Player Fighter slays the first charging goblin and successfully holds the tunnel mouth, blocking four goblins from reaching the rest of the party. The Fable Die showed a 1, so no drive is recovered.
+Total success. Player Fighter slays the first charging goblin and successfully holds the tunnel mouth, blocking four goblins from reaching the rest of the party. Player Fighter recovers one drive for the total success on a fabled skill.
 
 Player Magician, seeing goblins surging from the second tunnel, uses their light magic ability to create a bright flash before the swarm reaches them, warning the party before they cast. They are asked for an **Arcane** roll. Player Magician has 2d6 Arcane, a fabled skill, and spends a drive to increase to 3d6.
 
 _Result: **5** (Fable), 3, 3._
-Mixed success. Three of the five goblins are blinded by the flash and the party are unaffected. However two goblins react quickly, pulling short bows from their backs and preparing to shoot. Player Magician recovers one drive for choosing their Fable Die result.
+Mixed success. Three of the five goblins are blinded by the flash and the party are unaffected. However two goblins react quickly, pulling short bows from their backs and preparing to shoot.
 
 Player Archer, seeing the bows being drawn, immediately shoots for the two archers. They are asked for an **Agility** roll. Player Archer has 2d6 Agility, a fabled skill, and spends two drives to increase to 4d6.
 
 _Result: **6** (Fable), 3, 4, 1._
-Total success. Player Archer quickly knocks two arrows, each finding their mark. Both goblin archers fall before they can loose a shot. Player Archer recovers one drive for choosing their Fable Die result.
+Total success. Player Archer quickly knocks two arrows, each finding their mark. Both goblin archers fall before they can loose a shot. Player Archer recovers one drive for the total success.
 
 All three players have acted. The exchange ends.
 
@@ -100,7 +100,7 @@ _Narrative control switches to the players. Exchange 2 begins._
 Player Magician asks the party if they can go first. They agree. Ignoring the blinded goblins swinging wildly, Player Magician targets the two who slipped through using their ability to frenzy monsters. They take one mental mark as a cost of the ability. They are asked for an **Arcane** roll. Player Magician has 2d6 Arcane, a fabled skill, and spends 2 drives to increase to 4d6.
 
 _Result: 2 (Fable), 2, 5, **6**._
-Total success. Both goblins are seized by a mindless frenzy, turning on the blinded goblins around them and cutting two of the three down.
+Total success, and Player Magician recovers one drive. Both goblins are seized by a mindless frenzy, turning on the blinded goblins around them and cutting two of the three down.
 
 Player Archer goes next, choosing to aid Player Fighter by shooting the goblins still pressing them. They are asked for an **Agility** roll. Player Archer has 2d6 Agility, a fabled skill, and decides not to spend drives.
 
@@ -115,10 +115,10 @@ The GM telegraphs danger — one of the goblins locked with Player Fighter has f
 
 _Narrative control returns to the players. Player Fighter acts to close the exchange._
 
-Player Fighter chooses to finish the remaining two goblins in front of them. They are asked for a **Strength** roll. Player Fighter has 2d6 Strength, a fabled skill, and has no drives remaining.
+Player Fighter chooses to finish the remaining two goblins in front of them. They are asked for a **Strength** roll. Player Fighter has 2d6 Strength, a fabled skill, and chooses not to spend drives.
 
 _Result: **6** (Fable), 2._
-Total success, and choosing the Fable Die result recovers one drive. Player Fighter cleaves one goblin's head from its shoulders, catches the other's arm as it strikes, and throws it hard into the rocky wall. It falls still. All three players have now acted. The exchange ends.
+Total success, and Player Fighter recovers one drive. Player Fighter cleaves one goblin's head from its shoulders, catches the other's arm as it strikes, and throws it hard into the rocky wall. It falls still. All three players have now acted. The exchange ends.
 
 _Narrative control switches to the goblins._
 
@@ -198,7 +198,7 @@ _Narrative control switches to the players. Exchange 3 begins._
 Player Archer throws the container of holy water at the vampire. They are asked for an **Agility** roll. Player Archer has 2d6 Agility, a fabled skill, and spends 2 drives to increase to 4d6.
 
 _Result: **6** (Fable), 4, 2, 5._
-Total success. The holy water drenches the vampire who screams, burning. Their bat swarm form fails entirely as they are forced to retain their burned human shape. Player Archer recovers one drive for choosing their Fable Die result.
+Total success. The holy water drenches the vampire who screams, burning. Their bat swarm form fails entirely as they are forced to retain their burned human shape. Player Archer recovers one drive for the total success.
 
 Player Fighter, seeing the vampire revert to human form and writhing in pain, calls out to Player Archer to keep their distance and circles around behind the creature. No roll is needed — the vampire is distracted and burned, and repositioning is simply a matter of moving. Player Fighter now has a clear line to the altar and the spike.
 
