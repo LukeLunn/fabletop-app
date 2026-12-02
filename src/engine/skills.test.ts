@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { isMagical, type Category, CATEGORIES } from "./skills";
+import {
+  isMagical,
+  type Category,
+  CATEGORIES,
+  getSkillCategory,
+  type Skill,
+  SKILLS,
+  SKILL_NAMES,
+} from "./skills";
 
 describe("CATEGORIES", () => {
   it("contains the expected categories", () => {
@@ -7,7 +15,8 @@ describe("CATEGORIES", () => {
   });
   it("cannot be modified at runtime", () => {
     expect(() => {
-      (CATEGORIES as any).push("newCategory");
+      // @ts-expect-error: CATEGORIES is readonly, so the compiler must reject push
+      CATEGORIES.push("newCategory");
     }).toThrow(TypeError);
   });
 });
@@ -22,5 +31,75 @@ describe("isMagical", () => {
     const mental: Category = "mental";
     expect(isMagical(physical)).toBe(false);
     expect(isMagical(mental)).toBe(false);
+  });
+});
+
+describe("SKILLS", () => {
+  it("cannot be modified at runtime", () => {
+    expect(() => {
+      // @ts-expect-error: SKILLS is readonly, so the compiler must reject assignment
+      SKILLS.strength = { category: "magical" as const };
+    }).toThrow(TypeError);
+  });
+  it("has three skills per category", () => {
+    const categoryCounts: Record<Category, number> = {
+      physical: 0,
+      mental: 0,
+      magical: 0,
+    };
+    for (const skill of SKILL_NAMES) {
+      const category = SKILLS[skill].category;
+      categoryCounts[category]++;
+    }
+    expect(categoryCounts.physical).toBe(3);
+    expect(categoryCounts.mental).toBe(3);
+    expect(categoryCounts.magical).toBe(3);
+  });
+  it("has a shallow frozen layer for each skill", () => {
+    expect(() => {
+      // @ts-expect-error: SKILLS is readonly, so the compiler must reject assignment
+      SKILLS.strength.category = "magical"; // should not throw
+    }).toThrow(TypeError);
+  });
+});
+
+describe("getSkillCategory", () => {
+  it("returns the correct category for every skill", () => {
+    const expectedSkills: Record<Skill, Category> = {
+      strength: "physical",
+      agility: "physical",
+      endurance: "physical",
+      charisma: "mental",
+      intellect: "mental",
+      sense: "mental",
+      arcane: "magical",
+      pact: "magical",
+      inherent: "magical",
+    };
+    for (const skill of SKILL_NAMES) {
+      expect(getSkillCategory(skill)).toBe(expectedSkills[skill]);
+    }
+  });
+});
+
+describe("SKILL_NAMES", () => {
+  it("lists all nine skills in order", () => {
+    expect(SKILL_NAMES).toEqual([
+      "strength",
+      "agility",
+      "endurance",
+      "charisma",
+      "intellect",
+      "sense",
+      "arcane",
+      "pact",
+      "inherent",
+    ]);
+  });
+  it("cannot be modified at runtime", () => {
+    expect(() => {
+      // @ts-expect-error: SKILL_NAMES is readonly, so the compiler must reject push
+      SKILL_NAMES.push("newSkill");
+    }).toThrow(TypeError);
   });
 });
