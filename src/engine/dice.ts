@@ -66,6 +66,17 @@ export function resolveOutcome(
     }
   }
 
+  // chosen must be a valid die in the pool, if provided, throw error if not.
+  if (chosen !== undefined) {
+    if (chosen !== pool.fable && !pool.general.includes(chosen)) {
+      throw new Error(
+        `Chosen die ${chosen} is not in the rolled pool: ${JSON.stringify(
+          pool,
+        )}`,
+      );
+    }
+  }
+
   // No critical: the result is the player's chosen die, or by default the
   // highest die.
   const result = chosen ?? highest(pool);
