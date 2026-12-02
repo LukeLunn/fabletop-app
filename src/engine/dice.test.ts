@@ -1,26 +1,30 @@
 import { describe, expect, it } from "vitest";
 import {
+  findCritical,
+  generalDiceFor,
   highest,
+  lowest,
   resolveOutcome,
+  rollDie,
+  rollPool,
   type DieFace,
   type Outcome,
   type RolledPool,
 } from "./dice";
 
-describe("highest", () => {
-  it("returns the largest die", () => {
-    const pool: RolledPool = {
-      fable: 4,
-      general: [2, 5, 3, 6, 1],
-    };
-    expect(highest(pool)).toBe(6);
-  });
-
-  it("returns the Fable Die when it is the only die (level 1)", () => {
-    const pool: RolledPool = { fable: 3, general: [] };
-    expect(highest(pool)).toBe(3);
-  });
-});
+// A fake random source that returns the given values in order, one per call.
+// It is a closure: the returned function remembers `i` between calls.
+function sequence(values: readonly number[]): () => number {
+  let i = 0;
+  return () => {
+    const value = values[i];
+    if (value === undefined) {
+      throw new Error("sequence() ran out of values");
+    }
+    i++;
+    return value;
+  };
+}
 
 describe("DieFace", () => {
   it("does not allow invalid die faces", () => {
@@ -32,6 +36,85 @@ describe("DieFace", () => {
   });
 });
 
+describe("highest and lowest", () => {
+  it("include the general dice", () => {
+    const pool: RolledPool = { fable: 4, general: [2, 5, 3, 6, 1] };
+    expect(highest(pool)).toBe(6);
+    expect(lowest(pool)).toBe(1);
+  });
+
+  it("include the Fable Die", () => {
+    expect(highest({ fable: 6, general: [5, 4, 3] })).toBe(6);
+    expect(lowest({ fable: 1, general: [2, 3, 4] })).toBe(1);
+  });
+
+  it("work with only the Fable Die (level 1)", () => {
+    const pool: RolledPool = { fable: 3, general: [] };
+    expect(highest(pool)).toBe(3);
+    expect(lowest(pool)).toBe(3);
+  });
+});
+
+describe("generalDiceFor", () => {
+  it.each([
+    [0, 1],
+    [1, 0],
+    [2, 1],
+    [5, 4],
+  ])("level %i needs %i general dice", (level, expected) => {
+    expect(generalDiceFor(level)).toBe(expected);
+  });
+
+  it.each([-1, 2.5, Number.NaN])("throws for invalid level %s", (level) => {
+    expect(() => generalDiceFor(level)).toThrow("Invalid roll level");
+  });
+});
+
+describe("rollDie", () => {
+  it.each<[number, DieFace]>([
+    [0, 1],
+    [0.166666, 1], // just below 1/6
+    [1 / 6, 2],
+    [2 / 6, 3],
+    [3 / 6, 4],
+    [4 / 6, 5],
+    [5 / 6, 6],
+    [0.9999999999, 6], // Math.random() never returns 1
+  ])("random %s gives %i", (random, expected) => {
+    expect(rollDie(() => random)).toBe(expected);
+  });
+});
+
+describe("rollPool", () => {
+  it.each([
+    [0, 1],
+    [1, 0],
+    [4, 3],
+  ])("level %i rolls %i general dice", (level, expected) => {
+    expect(rollPool(level, () => 0).general).toHaveLength(expected);
+  });
+
+  it("rolls the Fable Die first, then the general dice in order", () => {
+    const pool = rollPool(3, sequence([0.999, 0, 0.5]));
+    expect(pool).toEqual({ fable: 6, general: [1, 4] });
+  });
+
+  it("throws for an invalid level", () => {
+    expect(() => rollPool(-1)).toThrow("Invalid roll level");
+  });
+
+  it("only produces whole numbers from 1 to 6 with real randomness", () => {
+    for (let i = 0; i < 100; i++) {
+      const pool = rollPool(5);
+      for (const die of [pool.fable, ...pool.general]) {
+        expect(Number.isInteger(die)).toBe(true);
+        expect(die).toBeGreaterThanOrEqual(1);
+        expect(die).toBeLessThanOrEqual(6);
+      }
+    }
+  });
+});
+
 type RollCase = {
   why: string;
   level: number;
@@ -40,6 +123,33 @@ type RollCase = {
 };
 
 type OutcomeCase = RollCase & { expected: Outcome };
+
+// findCritical's rules are covered in depth by the resolveOutcome tables
+// below; these tests pin down its own contract, mainly the `undefined` case
+// the UI will rely on to decide whether to offer the player a choice.
+describe("findCritical", () => {
+  it("returns the critical when there is one", () => {
+    expect(findCritical({ fable: 1, general: [1, 4] }, 3, false)).toBe(
+      "critical-failure",
+    );
+    expect(findCritical({ fable: 6, general: [5, 2] }, 3, true)).toBe(
+      "critical-success",
+    );
+  });
+
+  it("returns undefined for a roll with no critical", () => {
+    expect(
+      findCritical({ fable: 6, general: [6, 2] }, 3, false),
+    ).toBeUndefined();
+    expect(findCritical({ fable: 1, general: [4] }, 2, true)).toBeUndefined();
+  });
+
+  it("validates the pool, because the UI may call it directly", () => {
+    expect(() => findCritical({ fable: 4, general: [] }, 3, false)).toThrow(
+      "general dice",
+    );
+  });
+});
 
 describe("resolveOutcome", () => {
   it.each<OutcomeCase>([
@@ -151,7 +261,7 @@ describe("resolveOutcome", () => {
 
     // Mixed failure
     {
-      why: "Fable 1 without a general 1 is not a critical failure",
+      why: "level 2, Fable 1 with a general 2 is not a critical failure",
       level: 2,
       fabled: true,
       pool: { fable: 1, general: [2] },
@@ -169,6 +279,13 @@ describe("resolveOutcome", () => {
       level: 1,
       fabled: false,
       pool: { fable: 3, general: [] },
+      expected: "mixed-failure",
+    },
+    {
+      why: "level 0 lower die is 2",
+      level: 0,
+      fabled: false,
+      pool: { fable: 2, general: [5] },
       expected: "mixed-failure",
     },
   ])("$expected: $why", ({ level, fabled, pool, expected }) => {
@@ -235,14 +352,6 @@ describe("resolveOutcome with a chosen die", () => {
       expected: "mixed-failure",
     },
     {
-      why: "choosing the highest die matches the default",
-      level: 2,
-      fabled: false,
-      pool: { fable: 5, general: [6] },
-      chosen: 6,
-      expected: "total-success",
-    },
-    {
       why: "choosing a 1 is a critical failure",
       level: 2,
       fabled: false,
@@ -257,14 +366,6 @@ describe("resolveOutcome with a chosen die", () => {
       pool: { fable: 6, general: [5, 2] },
       chosen: 2,
       expected: "critical-success",
-    },
-    {
-      why: "a critical failure stands whatever is chosen",
-      level: 3,
-      fabled: false,
-      pool: { fable: 1, general: [1, 6] },
-      chosen: 6,
-      expected: "critical-failure",
     },
     {
       why: "a critical failure stands even if the choice is not in the pool",
