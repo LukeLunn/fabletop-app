@@ -17,7 +17,7 @@ If the skill being rolled by the player is **fabled** and the skill level is 2 o
 
 ### Choosing the Result
 
-The player may choose any die in the pool as their result, though this will usually be the highest. At level 0 the player must take the lower die. A critical failure overrides any choice.
+The player may choose any die in the pool as their result, though this will usually be the highest. At level 0 the player must take the lower die. Critical results always stand, whatever die is chosen, and choosing a 1 is a critical failure.
 
 ### Drive Recovery
 
