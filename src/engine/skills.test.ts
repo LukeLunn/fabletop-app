@@ -55,10 +55,10 @@ describe("SKILLS", () => {
     expect(categoryCounts.mental).toBe(3);
     expect(categoryCounts.magical).toBe(3);
   });
-  it("has a shallow frozen layer for each skill", () => {
+  it("skill categories are frozen", () => {
     expect(() => {
-      // @ts-expect-error: SKILLS is readonly, so the compiler must reject assignment
-      SKILLS.strength.category = "magical"; // should not throw
+      // @ts-expect-error: skill categories are readonly, so the compiler must reject assignment
+      SKILLS.strength.category = "magical";
     }).toThrow(TypeError);
   });
 });
