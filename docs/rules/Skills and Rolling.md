@@ -21,9 +21,11 @@ The player may choose any die in the pool as their result, though this will usua
 
 ### Drive Recovery
 
-A **total success** on a **fabled** skill recovers 1 drive in that skill's category. A critical success replaces this: instead, every present player recovers 1 drive and removes 1 mark. Standard skills never recover drives.
+A **total success** on a **fabled** skill recovers 1 drive in that skill's category. A critical success replaces this: instead, every present player (including the roller) recovers 1 drive in a category of their choice and removes 1 mark from either pool. Nothing is gained where drives are already full or there are no marks. Standard skills never recover drives.
 
-Resistances can be spend to retry a roll after seeing the result, but before knowing the outcome. The resistance must be spent from the skill category that the roll is made for (Physical, Mental, or Magical). If drives were spent on the first roll they are still expended, and the reroll is made at base skill level (the skill level of the character rolling) with any further increase requiring extra drives or to be spent.
+### Resistance Rerolls
+
+Resistances can be spent to retry a roll after seeing the result, but before knowing the outcome. The resistance must be spent from the skill category that the roll is made for (Physical, Mental, or Magical). If drives were spent on the first roll they are still expended, and the reroll is made at base skill level (the skill level of the character rolling), with any further increase requiring more drives to be spent.
 
 ---
 

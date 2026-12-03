@@ -26,7 +26,7 @@ A Caster character is one whose identity is rooted in their command of magic. Th
 
 ## Hybrid
 
-A Hybrid character is one whose identity cannot be contained within a single domain. They are defined by combination — a fighter who weaves magic into their combat style, a thief whose illusions are as sharp as their blades, a scholar-warrior who is as dangerous in a library as on a battlefield. The only constraint on this choice is that their starting abilities must be from two different disciplines. The Hybrid class exists precisely to ensure no character concept is out of reach.
+A Hybrid character is one whose identity cannot be contained within a single domain. They are defined by combination — a fighter who weaves magic into their combat style, a thief whose illusions are as sharp as their blades, a scholar-warrior who is as dangerous in a library as on a battlefield. The only constraint on this choice is that their two non-passive starting abilities must come from different disciplines. The Hybrid class exists precisely to ensure no character concept is out of reach.
 
 ---
 
@@ -35,6 +35,6 @@ A Hybrid character is one whose identity cannot be contained within a single dom
 On choosing a class, the following attributes are assigned:
 
 - 7 skill points - maximum of 2 points in any one skill for character creation
-- 7 drive points - no limitations on placement, every three drive points in physical, mental, or magical gives 1 resistance
-- 2 fabled skills - no limitations on placement, but recommended in your top skills
-- 3 abilities - one of which must be a passive ability reflecting your characters situational skill
+- 7 drive points - no limitations on placement, every three drive points in a category gives 1 resistance in that category
+- exactly 2 fabled skills - no limitations on placement, but recommended in your top skills
+- 3 abilities - at least one of which must be a passive ability reflecting your characters situational skill

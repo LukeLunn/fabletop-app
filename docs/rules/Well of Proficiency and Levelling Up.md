@@ -72,7 +72,7 @@ With a maximum of 6 proficiency per quest, level 2 takes a minimum of 2 perfect 
 
 ## Levelling Up
 
-When the party levels up, each player chooses **two options** from the advancement list. These choices are made individually — players do not have to choose the same options. These highlight the mastery the characters have developed as a result of the trials they have faced across the quests they have completed. It is recommended to pick levelling options that reflect what the character has been through and what they are aiming towards.
+When the party levels up, each player chooses **two different options** from the advancement list. These choices are made individually — players do not have to choose the same options. These highlight the mastery the characters have developed as a result of the trials they have faced across the quests they have completed. It is recommended to pick levelling options that reflect what the character has been through and what they are aiming towards.
 
 ### Current Advancement Options
 
@@ -81,10 +81,10 @@ _(This section is a working framework and will be expanded through playtesting a
 Options available on every level achieved:
 
 - **Increase 1 skill point** — add a point to any skill. Skills can be raised to 3 through advancement.
-- **Increase 2 drive points** — add two points to any skill categories drive pool and increase resistances where appropriate (every 3 drives = 1 resistance).
+- **Increase 2 drive points** — add two points to any skill categories drive pool. Resistances follow automatically (every 3 drives in a category = 1 resistance).
 - **Fable an additional skill** — choose one skill that is not currently fabled and make it fabled.
 
-Options available on every third level (3, 6, 9, 12, etc.):
+Options also available on every third level (3, 6, 9, 12, etc.). These are part of the same two choices, not extra:
 
 - **Take a new ability** — gain a new ability which you think makes narrative sense for your character to develop, based upon personal growth or experiences.
 - **Upgrade an existing ability** — upgrade one of your current abilities increasing the limits of what it is capable of.

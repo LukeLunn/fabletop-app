@@ -197,7 +197,7 @@ _Narrative control switches to the players. Exchange 3 begins._
 
 Player Archer throws the container of holy water at the vampire. They are asked for an **Agility** roll. Player Archer has 2d6 Agility, a fabled skill, and spends 2 drives to increase to 4d6.
 
-_Result: **6** (Fable), 4, 2, 5._
+_Result: **6** (Fable), 4, 2, 3._
 Total success. The holy water drenches the vampire who screams, burning. Their bat swarm form fails entirely as they are forced to retain their burned human shape. Player Archer recovers one drive for the total success.
 
 Player Fighter, seeing the vampire revert to human form and writhing in pain, calls out to Player Archer to keep their distance and circles around behind the creature. No roll is needed — the vampire is distracted and burned, and repositioning is simply a matter of moving. Player Fighter now has a clear line to the altar and the spike.
@@ -214,7 +214,7 @@ _Narrative control switches to the players._
 Player Fighter seizes the opening, grabbing the silver spike from the altar — no roll needed, it is right there — and drives it forward with everything they have. They are asked for a **Strength** roll. Player Fighter has 2d6 Strength, a fabled skill, and expends all remaining drives to increase to 5d6.
 
 _Result: 3, 2, **6** (Fable), 2, **6**._
-**Critical success.** Two 6s, and the Fable Die is one of them. All players recover 1 drive and remove 1 mark. The spike finds the vampire's heart with impossible precision — not a desperate lunge but something almost graceful, as though Player Fighter's body knew exactly where to strike before their mind did. The vampire does not simply fall. They burn, collapsing inward, crumbling to ash before they even hit the floor. The encounter ends.
+**Critical success.** The Fable Die is a 6 and another die is a 5 or 6. Every present player recovers 1 drive and removes 1 mark. The spike finds the vampire's heart with impossible precision — not a desperate lunge but something almost graceful, as though Player Fighter's body knew exactly where to strike before their mind did. The vampire does not simply fall. They burn, collapsing inward, crumbling to ash before they even hit the floor. The encounter ends.
 
 ---
 
