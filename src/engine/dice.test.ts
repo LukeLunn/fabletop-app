@@ -71,6 +71,7 @@ describe("generalDiceFor", () => {
 });
 
 describe("rollDie", () => {
+  // Boundary values: each multiple of 1/6 is where the face changes.
   it.each<[number, DieFace]>([
     [0, 1],
     [0.166666, 1], // just below 1/6
@@ -103,6 +104,8 @@ describe("rollPool", () => {
     expect(() => rollPool(-1)).toThrow("Invalid roll level");
   });
 
+  // A smoke test of the real Math.random default, which the fake-random
+  // tests above never touch.
   it("only produces whole numbers from 1 to 6 with real randomness", () => {
     for (let i = 0; i < 100; i++) {
       const pool = rollPool(5);
@@ -115,6 +118,8 @@ describe("rollPool", () => {
   });
 });
 
+// Table rows for it.each. `why` names each case in the test output, and `&`
+// (intersection) adds the extra columns each table needs.
 type RollCase = {
   why: string;
   level: number;

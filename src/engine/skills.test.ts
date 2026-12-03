@@ -9,6 +9,10 @@ import {
   SKILL_NAMES,
 } from "./skills";
 
+// The "cannot be modified" tests check two layers: @ts-expect-error proves the
+// compiler rejects the edit (tsc fails if there is no error), and toThrow
+// proves Object.freeze blocks it at runtime, where types no longer exist.
+
 describe("CATEGORIES", () => {
   it("contains the expected categories", () => {
     expect(CATEGORIES).toEqual(["physical", "mental", "magical"]);
@@ -55,6 +59,8 @@ describe("SKILLS", () => {
     expect(categoryCounts.mental).toBe(3);
     expect(categoryCounts.magical).toBe(3);
   });
+  // Separate test because freeze is shallow: freezing SKILLS alone would
+  // still let the inner objects change.
   it("skill categories are frozen", () => {
     expect(() => {
       // @ts-expect-error: skill categories are readonly, so the compiler must reject assignment
@@ -65,6 +71,7 @@ describe("SKILLS", () => {
 
 describe("getSkillCategory", () => {
   it("returns the correct category for every skill", () => {
+    // Record<Skill, Category> makes the compiler insist every skill is listed.
     const expectedSkills: Record<Skill, Category> = {
       strength: "physical",
       agility: "physical",

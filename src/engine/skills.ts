@@ -1,3 +1,5 @@
+// `as const` keeps the literal strings ("physical", not string), which is what
+// lets us derive the Category union below. Object.freeze stops runtime edits.
 export const CATEGORIES = Object.freeze([
   "physical",
   "mental",
@@ -9,6 +11,8 @@ export function isMagical(category: Category): boolean {
   return category === "magical";
 }
 
+// Object.freeze is shallow, so each inner object is frozen too. `satisfies`
+// checks every entry has a valid category without widening the literal types.
 export const SKILLS = Object.freeze({
   strength: Object.freeze({ category: "physical" }),
   agility: Object.freeze({ category: "physical" }),
@@ -23,6 +27,7 @@ export const SKILLS = Object.freeze({
 export type Skill = keyof typeof SKILLS;
 
 // Safe cast: SKILLS is a frozen object literal, so its keys are exactly Skill.
+// (Object.keys always returns string[], because TS objects may have extra keys.)
 export const SKILL_NAMES = Object.freeze(Object.keys(SKILLS) as Skill[]);
 
 export function getSkillCategory(skill: Skill): Category {

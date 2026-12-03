@@ -1,3 +1,11 @@
+// Rules: docs/rules/Skills and Rolling.md
+//
+// "Level" means the roll level (base skill + drives + other effects), not the
+// character's skill points. Level 0 is special: it rolls 2 dice and takes the
+// lower, so pool size alone cannot tell you the level. That is why most
+// functions take `level` as well as the pool.
+
+// A literal union, so the compiler rejects impossible faces like 7.
 export type DieFace = 1 | 2 | 3 | 4 | 5 | 6;
 export type Outcome =
   | "critical-success"
@@ -5,11 +13,15 @@ export type Outcome =
   | "mixed-success"
   | "mixed-failure"
   | "critical-failure";
+// The Fable Die is its own field, not general[0], because criticals depend on
+// which die is the Fable Die. A separate field makes it impossible to lose.
 export type RolledPool = {
   readonly fable: DieFace;
   readonly general: readonly DieFace[];
 };
 
+// `random` is injected (defaulting to Math.random) so tests can pass a fake
+// source and get predictable dice. Same idea as passing an RNG in Python.
 export function rollDie(random: () => number = Math.random): DieFace {
   // Safe cast: Math.random() returns a number in [0, 1), so multiplying by
   // 6 gives [0, 6), and Math.floor gives {0, 1, 2, 3, 4, 5}. Adding 1 gives
@@ -22,6 +34,8 @@ export function generalDiceFor(level: number): number {
   if (!Number.isInteger(level) || level < 0) {
     throw new Error(`Invalid roll level: ${level}`);
   }
+  // Level 0 rolls 2 dice (Fable + 1 general) and takes the lower. Otherwise
+  // the Fable Die is one of the `level` dice, so general dice = level - 1.
   return level === 0 ? 1 : level - 1;
 }
 
@@ -30,9 +44,13 @@ export function rollPool(
   random: () => number = Math.random,
 ): RolledPool {
   const numGeneralDice = generalDiceFor(level); // validate before rolling
+  // The Fable Die is rolled first so the order of random values is fixed,
+  // which lets tests say exactly which value becomes the Fable Die.
   const fableDie = rollDie(random);
   return {
     fable: fableDie,
+    // Wrapped in an arrow: Array.from's mapper is called with (undefined,
+    // index), and we must not let those arguments reach rollDie.
     general: Array.from({ length: numGeneralDice }, () => rollDie(random)),
   };
 }
@@ -45,6 +63,8 @@ export function lowest(pool: RolledPool): number {
   return Math.min(pool.fable, ...pool.general);
 }
 
+// The subset of Outcome that a critical can be. Derived with Extract, so it
+// stays in sync if Outcome ever changes.
 export type Critical = Extract<
   Outcome,
   "critical-success" | "critical-failure"
@@ -62,7 +82,9 @@ function assertValidPool(pool: RolledPool, level: number): void {
 }
 
 // Returns the critical result of a roll, or undefined if there is none.
-// Criticals depend only on the dice, never on the player's choice.
+// Criticals depend only on the dice, never on the player's choice. It is a
+// separate, exported function so criticals are always checked before any
+// choice, and so the UI can ask "is there a choice to offer?" (undefined).
 export function findCritical(
   pool: RolledPool,
   level: number,
@@ -98,6 +120,7 @@ export function findCritical(
   return undefined;
 }
 
+// `chosen` is optional: leaving it out means the player takes the highest die.
 export function resolveOutcome(
   pool: RolledPool,
   level: number,
@@ -127,12 +150,14 @@ export function resolveOutcome(
     );
   }
 
-  // 4. The result is the chosen die, or by default the highest.
+  // 4. The result is the chosen die, or by default the highest. `??` (not
+  //    `||`) so only undefined falls back.
   return outcomeFromResult(chosen ?? highest(pool));
 }
 
 // Maps a result die to its outcome. Once criticals are handled, a 1 can only
-// arrive here if the player chose it, which is a critical failure.
+// arrive here if the player chose it, which is a critical failure. The final
+// return is unconditional so TypeScript knows every path returns an Outcome.
 export function outcomeFromResult(result: number): Outcome {
   if (result === 6) {
     return "total-success";
