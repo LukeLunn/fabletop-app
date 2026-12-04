@@ -1,17 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { type Recovery, recoveryFor } from "./recovery";
-import { type Skill, getSkillCategory } from "./skills";
 import { type Outcome } from "./dice";
+import { type Skill } from "./skills";
 
 describe("recoveryFor", () => {
   it("returns a roller-drive recovery in the physical category for a fabled total success", () => {
     const skill: Skill = "strength";
     const fabled = true;
     const outcome: Outcome = "total-success";
-    const expectedCategory = getSkillCategory(skill);
     const expectedRecovery: Recovery = {
       kind: "roller-drive",
-      category: expectedCategory,
+      category: "physical",
     };
 
     expect(recoveryFor(outcome, skill, fabled)).toEqual(expectedRecovery);
@@ -20,10 +19,9 @@ describe("recoveryFor", () => {
     const skill: Skill = "charisma";
     const fabled = true;
     const outcome: Outcome = "total-success";
-    const expectedCategory = getSkillCategory(skill);
     const expectedRecovery: Recovery = {
       kind: "roller-drive",
-      category: expectedCategory,
+      category: "mental",
     };
 
     expect(recoveryFor(outcome, skill, fabled)).toEqual(expectedRecovery);
@@ -32,10 +30,9 @@ describe("recoveryFor", () => {
     const skill: Skill = "arcane";
     const fabled = true;
     const outcome: Outcome = "total-success";
-    const expectedCategory = getSkillCategory(skill);
     const expectedRecovery: Recovery = {
       kind: "roller-drive",
-      category: expectedCategory,
+      category: "magical",
     };
 
     expect(recoveryFor(outcome, skill, fabled)).toEqual(expectedRecovery);
@@ -56,7 +53,7 @@ describe("recoveryFor", () => {
 
     expect(recoveryFor(outcome, skill, fabled)).toEqual(expectedRecovery);
   });
-  it.each(["critical-failure", "mixed-failure", "mixed-success"] as Outcome[])(
+  it.each<Outcome>(["critical-failure", "mixed-failure", "mixed-success"])(
     "returns none for %s",
     (outcome) => {
       const skill: Skill = "strength";

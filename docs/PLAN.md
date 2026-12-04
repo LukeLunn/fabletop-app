@@ -375,24 +375,20 @@ Not guessed; these need your call. Answers go into `docs/rules/`.
    the pool, one triggers the scar and clears the pool. Does the third land in
    the fresh pool, or is it lost?
 2. **Two scars at once?** Can a single big hit cause more than one scar?
-3. **Bonus dice (2.6):** does "+1 die" from a passive ability raise the roll
-   _level_ (so it can unlock criticals at level 2) or is it a separate die?
-   Does it apply to resistance rerolls?
+3. **Bonus dice (2.6):** do extra dice from passive abilities apply to resistance rerolls?
 4. **Penalty dice (2.6):** how does a penalty die (e.g. overburden) work? Does it
    lower the level? What happens below level 0?
-5. **Drive spending limits (2.6):** is there a cap on drives per roll, or a maximum
-   roll level?
-6. **Drives at creation (3.3):** any limit per category (e.g. could all 7 go into
+5. **Drives at creation (3.3):** any limit per category (e.g. could all 7 go into
    Physical)?
-7. **Ability disciplines (3.4):** are "disciplines" exactly the three categories
+6. **Ability disciplines (3.4):** are "disciplines" exactly the three categories
    (Physical, Mental, Magical)? Does a Caster's two non-passive abilities both
    need to be magical?
-8. **Ability tiers (3.1):** is there a numbered tier (1, 2, 3...) with a maximum,
+7. **Ability tiers (3.1):** is there a numbered tier (1, 2, 3...) with a maximum,
    or is it free text?
-9. **Advancement "+2 drive points" (6.3):** must both go into one category, or can
+8. **Advancement "+2 drive points" (6.3):** must both go into one category, or can
    they be split?
-10. **Skill maximum with scars (6.1):** a scar can't push a skill above 3. If every
-    other skill is at 3 or 0, is the scar still forced to move a point?
+9. **Skill maximum with scars (6.1):** a scar can't push a skill above 3. If every
+   other skill is at 3 or 0, is the scar still forced to move a point?
 
 ---
 

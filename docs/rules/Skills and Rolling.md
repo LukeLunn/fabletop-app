@@ -15,6 +15,10 @@ A standard roll can have four outcomes - Total Success, Mixed Success, Mixed Fai
 
 If the skill being rolled by the player is **fabled** and the skill level is 2 or greater, there can be five outcomes - Critical Success, Total Success, Mixed Success, Mixed Failure, and Critical Failure. In general, this result comes from the highest dice in the pool that is rolled. For fabled skill rolls at level 0 or 1, a critical success is not possible and the rules are the same as for a standard roll. For fabled skill rolls at level 2 or higher, the rules are the same as for a standard roll, except that the result can be a critical success if your Fable Die is a 6 and any other die rolls a 5 or a 6. Bear in mind that the skill level of a roll can be increased by drives or other effects, it is not based upon just the level of skill the player has.
 
+### Roll Level
+
+A roll's level is the skill's points plus 1 for each drive spent. An extra die from a passive ability also adds 1 level, for free. There is no maximum level.
+
 ### Choosing the Result
 
 The player may choose any die in the pool as their result, though this will usually be the highest. At level 0 the player must take the lower die. Critical results always stand, whatever die is chosen, and choosing a 1 is a critical failure.
