@@ -5,6 +5,7 @@ export type CharacterClass = "martial" | "specialist" | "caster" | "hybrid";
 export type Character = {
   readonly name: string;
   readonly characterClass: CharacterClass;
+  readonly level: number;
   readonly skills: Readonly<Record<Skill, number>>;
   readonly maxDrives: Readonly<Record<Category, number>>;
   readonly fabled: readonly Skill[];

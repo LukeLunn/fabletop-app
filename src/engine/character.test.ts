@@ -6,6 +6,7 @@ describe("maxResistances", () => {
     const tank: Character = {
       name: "bran",
       characterClass: "martial",
+      level: 3,
       skills: {
         strength: 2,
         agility: 1,
@@ -22,7 +23,7 @@ describe("maxResistances", () => {
         mental: 3,
         magical: 0,
       },
-      fabled: [],
+      fabled: ["strength", "endurance"],
     };
 
     expect(maxResistances(tank, "physical")).toBe(1);
@@ -34,6 +35,7 @@ describe("maxResistances", () => {
     const mage: Character = {
       name: "lyra",
       characterClass: "caster",
+      level: 3,
       skills: {
         strength: 0,
         agility: 1,
@@ -50,7 +52,7 @@ describe("maxResistances", () => {
         mental: 2,
         magical: 6,
       },
-      fabled: [],
+      fabled: ["intellect", "arcane"],
     };
 
     expect(maxResistances(mage, "physical")).toBe(0);
