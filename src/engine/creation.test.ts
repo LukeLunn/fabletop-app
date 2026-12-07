@@ -1,6 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { type Character } from "./character";
+import { type Ability, type Character } from "./character";
 import { validateCreation } from "./creation";
+
+const silverTongue: Ability = {
+  name: "Silver Tongue",
+  description: "Talks their way past guards and gatekeepers.",
+  type: "active",
+};
+const forgery: Ability = {
+  name: "Forgery",
+  description: "Copies any document or seal given time.",
+  type: "active",
+};
+const eyeForDetail: Ability = {
+  name: "Eye for Detail",
+  description: "An extra die when using Sense to spot a lie.",
+  type: "passive",
+};
 
 const legal: Character = {
   name: "Wren",
@@ -19,6 +35,7 @@ const legal: Character = {
   },
   maxDrives: { physical: 2, mental: 4, magical: 1 },
   fabled: ["charisma", "intellect"],
+  abilities: [silverTongue, forgery, eyeForDetail],
 };
 
 // Copies the legal character with some skills changed.
@@ -97,16 +114,34 @@ describe("validateCreation", () => {
       expected: ["Your fabled skills must be different."],
     },
     {
+      why: "only 2 abilities",
+      character: { ...legal, abilities: [silverTongue, eyeForDetail] },
+      expected: ["Choose exactly 3 abilities (you have 2)."],
+    },
+    {
+      why: "4 abilities",
+      character: { ...legal, abilities: [...legal.abilities, forgery] },
+      expected: ["Choose exactly 3 abilities (you have 4)."],
+    },
+    {
+      why: "no passive ability",
+      character: { ...legal, abilities: [silverTongue, forgery, forgery] },
+      expected: ["Make at least 1 ability passive."],
+    },
+    {
       why: "several broken rules, all reported",
       character: {
         ...withSkills({ strength: 2 }),
         maxDrives: { physical: 0, mental: 0, magical: 0 },
         fabled: [],
+        abilities: [],
       },
       expected: [
         "Spend exactly 7 skill points (you have 9).",
         "Spend exactly 7 drive points (you have 0).",
         "Choose exactly 2 fabled skills (you have 0).",
+        "Choose exactly 3 abilities (you have 0).",
+        "Make at least 1 ability passive.",
       ],
     },
   ])("rejects $why", ({ character, expected }) => {

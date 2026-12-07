@@ -24,6 +24,7 @@ describe("maxResistances", () => {
         magical: 0,
       },
       fabled: ["strength", "endurance"],
+      abilities: [],
     };
 
     expect(maxResistances(tank, "physical")).toBe(1);
@@ -53,6 +54,7 @@ describe("maxResistances", () => {
         magical: 6,
       },
       fabled: ["intellect", "arcane"],
+      abilities: [],
     };
 
     expect(maxResistances(mage, "physical")).toBe(0);

@@ -41,6 +41,15 @@ export function validateCreation(character: Character): string[] {
     errors.push("Your fabled skills must be different.");
   }
 
+  // Abilities: exactly 3, with at least 1 passive.
+  const abilities = character.abilities;
+  if (abilities.length !== 3) {
+    errors.push(`Choose exactly 3 abilities (you have ${abilities.length}).`);
+  }
+  if (!abilities.some((ability) => ability.type === "passive")) {
+    errors.push("Make at least 1 ability passive.");
+  }
+
   return errors;
 }
 
