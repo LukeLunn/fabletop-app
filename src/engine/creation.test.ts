@@ -12,6 +12,11 @@ const forgery: Ability = {
   description: "Copies any document or seal given time.",
   type: "active",
 };
+const quickHands: Ability = {
+  name: "Quick Hands",
+  description: "Lifts small items from pockets unnoticed.",
+  type: "active",
+};
 const eyeForDetail: Ability = {
   name: "Eye for Detail",
   description: "An extra die when using Sense to spot a lie.",
@@ -120,13 +125,26 @@ describe("validateCreation", () => {
     },
     {
       why: "4 abilities",
-      character: { ...legal, abilities: [...legal.abilities, forgery] },
+      character: { ...legal, abilities: [...legal.abilities, quickHands] },
       expected: ["Choose exactly 3 abilities (you have 4)."],
     },
     {
       why: "no passive ability",
-      character: { ...legal, abilities: [silverTongue, forgery, forgery] },
+      character: { ...legal, abilities: [silverTongue, forgery, quickHands] },
       expected: ["Make at least 1 ability passive."],
+    },
+    {
+      why: "the same ability twice",
+      character: { ...legal, abilities: [forgery, forgery, eyeForDetail] },
+      expected: ["Your abilities must be different."],
+    },
+    {
+      why: "the same ability name with different case and spacing",
+      character: {
+        ...legal,
+        abilities: [forgery, { ...forgery, name: " forgery " }, eyeForDetail],
+      },
+      expected: ["Your abilities must be different."],
     },
     {
       why: "several broken rules, all reported",

@@ -37,4 +37,4 @@ On choosing a class, the following attributes are assigned:
 - 7 skill points - maximum of 2 points in any one skill for character creation
 - 7 drive points - no limitations on placement, every three drive points in a category gives 1 resistance in that category
 - exactly 2 fabled skills - no limitations on placement, but recommended in your top skills
-- 3 abilities - at least one of which must be a passive ability reflecting your characters situational skill
+- 3 abilities - each must be different, and at least one must be a passive ability reflecting your characters situational skill

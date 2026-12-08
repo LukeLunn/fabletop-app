@@ -50,6 +50,14 @@ export function validateCreation(character: Character): string[] {
     errors.push("Make at least 1 ability passive.");
   }
 
+  // No repeated abilities. Names are tidied so "Forgery" and "forgery " match.
+  const abilityNames = abilities.map((ability) =>
+    ability.name.trim().toLowerCase(),
+  );
+  if (new Set(abilityNames).size !== abilityNames.length) {
+    errors.push("Your abilities must be different.");
+  }
+
   return errors;
 }
 
