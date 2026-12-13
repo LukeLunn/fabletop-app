@@ -3,8 +3,18 @@
 A living plan. It refines the phases in the roadmap, and changes as we learn.
 Rules live in `docs/rules/`; this file is about **how we build the app**.
 
-**Where we are:** Phase 2 (dice) is nearly done. `skills.ts` and `dice.ts` are
-finished and tested (68 tests). Next step: `recovery.ts` (2.5).
+**Where we are:** Phases 1 and 2 are done, and Phase 3 is done up to 3.3
+(114 tests). Next step: **3.4 `resources.ts`**.
+
+Decisions made along the way:
+
+- Creation messages are plain strings in a "do this (you have that)" style.
+- Each ability has one main `type` (option A). Types can blend in the rules,
+  but the main type picks the UI template. Making it configurable can come later.
+- The Hybrid "different disciplines" rule is not checked yet, because ability
+  categories are free flavour for now.
+- The whole-number checks in `validateCreation` should move into the loading
+  code in Phase 4. The UI can't create fractions, but saved files can.
 
 ---
 
@@ -77,19 +87,19 @@ Storage may import engine _types_. The UI uses all three.
 
 ### `src/engine/` (pure rules)
 
-| File             | Status  | Responsibility                                                                       |
-| ---------------- | ------- | ------------------------------------------------------------------------------------ |
-| `skills.ts`      | ✅ done | Skills, categories, `getSkillCategory`.                                              |
-| `dice.ts`        | ✅ done | Rolling, criticals, outcomes, choosing a result.                                     |
-| `recovery.ts`    | next    | What an outcome _earns_: `Recovery` union (none / roller drive / party).             |
-| `rollLevel.ts`   |         | Base skill + Prepare + drives spent + bonus dice gives the roll level. Reroll level. |
-| `character.ts`   |         | The `Character` type, a blank draft, and derived values (resistance maximums).       |
-| `creation.ts`    |         | `validateCreation(draft): CreationIssue[]` for every creation rule.                  |
-| `resources.ts`   |         | Spend/recover drives and resistances with caps. Apply a `Recovery`.                  |
-| `harm.ts`        |         | Marks, overflow into scars, pool clearing, scar skill moves, death at 3 scars.       |
-| `quest.ts`       |         | Recovery pool size and use (Heal, Rally, Prepare), end-of-quest reset.               |
-| `levelling.ts`   |         | Proficiency, the Well threshold, valid advancement choices, applying them.           |
-| `probability.ts` | stretch | Exact odds of each outcome per level (see section 6).                                |
+| File             | Status  | Responsibility                                                                 |
+| ---------------- | ------- | ------------------------------------------------------------------------------ |
+| `skills.ts`      | ✅ done | Skills, categories, `getSkillCategory`.                                        |
+| `dice.ts`        | ✅ done | Rolling, criticals, outcomes, choosing a result.                               |
+| `recovery.ts`    | ✅ done | What an outcome _earns_: `Recovery` union (none / roller drive / party).       |
+| `rollLevel.ts`   | ✅ done | Skill points + Prepare + drives spent + bonus dice gives the roll level.       |
+| `character.ts`   | ✅ done | `Character`, `Ability` and ability types, `maxResistances`.                    |
+| `creation.ts`    | ✅ done | `validateCreation(character): string[]` for every creation rule.               |
+| `resources.ts`   | next    | Spend/recover drives and resistances with caps. Apply a `Recovery`.            |
+| `harm.ts`        |         | Marks, overflow into scars, pool clearing, scar skill moves, death at 3 scars. |
+| `quest.ts`       |         | Recovery pool size and use (Heal, Rally, Prepare), end-of-quest reset.         |
+| `levelling.ts`   |         | Proficiency, the Well threshold, valid advancement choices, applying them.     |
+| `probability.ts` | stretch | Exact odds of each outcome per level (see section 6).                          |
 
 Signature sketches (specs, not code: you write the bodies):
 
@@ -314,19 +324,19 @@ Roughly in order of value for effort:
 Each step = explain the concept → you write it → tests → checkpoint → commit.
 New TypeScript ideas are listed so you can see the learning path.
 
-**Phase 2: dice (finishing)**
+**Phase 2: dice** ✅
 
-- 2.5 `recovery.ts`: discriminated unions, exhaustive `switch`, `toEqual` vs `toBe`.
-- 2.6 `rollLevel.ts`: options objects, default values, the Prepare bonus.
-- 2.7 `workedExamples.test.ts`: the Combat.md examples as tests.
+- 2.5 `recovery.ts`: tagged object types, `switch` with no `default`, `toEqual` vs `toBe`. ✅
+- 2.6 `rollLevel.ts`: an object as named arguments, default values. ✅
+- 2.7 `workedExamples.test.ts`: the Combat.md fights as tests. ✅
 
 **Phase 3: character and creation**
 
-- 3.1 `Character` type: `Record`, nested readonly types, optional vs `| null`.
-- 3.2 Derived values: `resistanceMax`, total points.
-- 3.3 `validateCreation`: errors as values, an `Issue` type with codes.
-- 3.4 Class and ability rules (passive count, Hybrid disciplines).
-- 3.5 `resources.ts`: immutable updates with spread, caps, applying a `Recovery`.
+- 3.1 `Character` type and `maxResistances`: `Record`, `readonly`, `level`. ✅
+- 3.2 `validateCreation`: return a list of problems instead of throwing, loops, `reduce`, `Set`. ✅
+- 3.3 Abilities: `ABILITY_TYPES`, `.some`, `.map`, no repeated abilities. ✅
+- 3.4 `resources.ts`: current drives and resistances used, spending and
+  recovering with caps, applying a `Recovery`, returning updated copies.
 
 **Phase 4: data and storage**
 
