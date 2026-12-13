@@ -3,6 +3,10 @@
 A living plan. It refines the phases in the roadmap, and changes as we learn.
 Rules live in `docs/rules/`; this file is about **how we build the app**.
 
+**This file is the progress tracker.** Each new session starts by reading
+"Where we are" below. At the end of a session or phase, update it (and the step
+list in section 7) and commit it with the code.
+
 **Where we are:** Phases 1 and 2 are done, and Phase 3 is done up to 3.3
 (114 tests). Next step: **3.4 `resources.ts`**.
 
